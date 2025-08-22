@@ -3,10 +3,1039 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>BuildToCode - Home</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f4f4f9;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2a0944, #3e1f5b);
+            color: #fff;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 0.6rem 1.2rem;
+            transition: background 0.3s;
+            border-radius: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background: #9b59b6;
+        }
+
+        /* Slider Styles */
+        .slider {
+            position: relative;
+            max-width: 1300px;
+            margin: 2rem auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .slide-caption {
+            background: rgba(155, 89, 182, 0.8);
+            color: #fff;
+            padding: 1rem 2rem;
+            width: 100%;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #e67e22;
+            color: #fff;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-size: 1.8rem;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: #d35400;
+        }
+
+        .prev {
+            left: 15px;
+        }
+
+        .next {
+            right: 15px;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 40px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, #ecf0f1, #ffffff);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #2a0944;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #555;
+        }
+
+        .section {
+            margin: 4rem 0;
+            padding: 2.5rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.8rem;
+            color: #2a0944;
+        }
+
+        .section h3 {
+            font-size: 1.8rem;
+            margin: 1.5rem 0;
+            color: #3e1f5b;
+        }
+
+        .section h4 {
+            font-size: 1.5rem;
+            margin: 1.2rem 0;
+            color: #3e1f5b;
+        }
+
+        .section p, .section li {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Consolas', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            white-space: pre;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .code-block .tag {
+            color: #9b59b6;
+        }
+
+        .code-block .attr {
+            color: #e67e22;
+        }
+
+        .code-block .str {
+            color: #f1c40f;
+        }
+
+        marquee {
+            background: #9b59b6;
+            color: #fff;
+            padding: 0.8rem;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            border-radius: 5px;
+        }
+
+        /* Table Styles */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1.5rem 0;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            text-align: left;
+            padding: 1rem;
+        }
+        th {
+            background: #2a0944;
+            color: #fff;
+        }
+        td {
+            background: #f4f4f9;
+        }
+        tr:nth-child(even) td {
+            background: #ecf0f1;
+        }
+        caption {
+            font-size: 1.2rem;
+            padding: 0.8rem;
+            background: #9b59b6;
+            color: #fff;
+        }
+        tfoot td {
+            background: #e67e22;
+            color: #fff;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            th, td {
+                padding: 0.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Example Preview Styles */
+        .example-preview {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        .example-preview header {
+            background: #2a0944;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        .example-preview nav a {
+            color: #9b59b6;
+            margin: 0 0.5rem;
+            text-decoration: none;
+        }
+        .example-preview nav a:hover {
+            text-decoration: underline;
+        }
+        .example-preview .highlight {
+            background: #e67e22;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .example-preview marquee {
+            background: #9b59b6;
+            color: #fff;
+            padding: 0.5rem;
+            margin: 1rem 0;
+        }
+        .example-preview footer {
+            background: #2a0944;
+            color: #fff;
+            padding: 0.8rem;
+            text-align: center;
+            border-radius: 0 0 5px 5px;
+            margin-top: 1rem;
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: #2a0944;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1.1rem;
+        }
+
+        .contact-form button {
+            background: #e67e22;
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #d35400;
+        }
+
+        #form-message {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to right, #2a0944, #3e1f5b);
+            color: #fff;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+        }
+
+        footer a {
+            color: #9b59b6;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 0 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .slide {
+                height: 350px;
+            }
+
+            .slide-caption {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slider-btn {
+                padding: 0.8rem;
+                font-size: 1.4rem;
+            }
+
+            .main-content {
+                padding: 0 20px;
+            }
+        }
+
+        .a1 {
+            border: 2px solid #2a0944;
+            margin: 20px;
+            padding: 15px;
+            background: #f4f4f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .a2 {
+            border: 3px dashed #e67e22;
+            margin: 30px auto;
+            padding: 20px;
+            max-width: 600px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .a3 {
+            border: 4px double #9b59b6;
+            margin: 25px;
+            padding: 10px;
+            background: #ecf0f1;
+        }
+
+        .a4 {
+            border: 1px solid #3e1f5b;
+            margin: 15px;
+            padding: 12px;
+            background: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .a1, .a2, .a3, .a4 {
+                margin: 15px;
+                padding: 10px;
+            }
+        }
+
+        /* About Me Image Styles */
+        .about-img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin: 1rem auto;
+            display: block;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
 </head>
 <body>
-    <p>Hello</p>
-    <h1>This is me</h1>
+    <header>
+        <div class="nav-container">
+            <div class="logo">BuildToCode</div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#html">Learn HTML</a></li>
+                    <li><a href="#css">Learn CSS</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#contact">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="slider">
+        <div class="slides">
+            <div class="slide" style="background-image: url('mm.webp');">
+                <div class="slide-caption">Master HTML with the tutorial below</div>
+            </div>
+            <div class="slide" style="background-image: url('jj.avif');">
+                <div class="slide-caption">Style Websites with the tutorial below</div>
+            </div>
+            <div class="slide" style="background-image: url('qq.jpg');">
+                <div class="slide-caption">Build Your Future by starting coding</div>
+            </div>
+        </div>
+        <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="main-content">
+        <section id="home" class="hero">
+            <h1>Welcome to BuildToCode</h1>
+            <p>Unlock your true potential of web development by learning our indepth HTML and CSS tutorials.</p>
+            <marquee behavior="scroll" direction="left">Learn with us and code starting today and build your carrer in web development!</marquee>
+        </section>
+
+        <section id="html" class="section">
+            <h2>Mastering HTML</h2>
+            <p>HTML (HyperText Markup Language) is the foundation of every website. It structures content using tags and elements, making it easy for browsers to display text, images, and links.</p>
+            
+            <h3>Essential HTML Elements</h3>
+            <ul>
+                <li><strong>&lt;header&gt;</strong>: Defines the top section of a page, often containing a logo, navigation, or title.</li>
+                <li><strong>&lt;footer&gt;</strong>: Represents the bottom section, typically with copyright, contact info, or links.</li>
+                <li><strong>&lt;p&gt;</strong>: Creates a paragraph for text content, ideal for readable blocks of information.</li>
+                <li><strong>&lt;br&gt;</strong>: Inserts a single line break within text, useful for addresses or poems.</li>
+                <li><strong>&lt;marquee&gt;</strong>: Displays scrolling text (deprecated but functional for basic animations).</li>
+                <li><strong>&lt;div&gt;</strong>: A container for grouping elements, styled with CSS for layout.</li>
+                <li><strong>&lt;span&gt;</strong>: An inline container for styling specific parts of text.</li>
+                <li><strong>&lt;a&gt;</strong>: Creates hyperlinks to other pages or sections.</li>
+            </ul>
+
+            <h3>Example: Using HTML Elements</h3>
+            <p>This example demonstrates a styled webpage with a header, navigation, paragraph, marquee, and footer, using the BuildToCode color scheme:</p>
+            <div class="code-block">
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span>My Website<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;style&gt;</span>
+        header {
+            background: #2a0944;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: #9b59b6;
+            margin: 0 0.5rem;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .highlight {
+            background: #e67e22;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        marquee {
+            background: #9b59b6;
+            color: white;
+            padding: 0.5rem;
+        }
+        footer {
+            background: #2a0944;
+            color: white;
+            padding: 0.8rem;
+            text-align: center;
+        }
+    <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;header&gt;</span>
+        <span class="tag">&lt;h1&gt;</span>Welcome to My Site<span class="tag">&lt;/h1&gt;</span>
+        <span class="tag">&lt;nav&gt;</span>
+            <span class="tag">&lt;a <span class="attr">href="#home"</span>&gt;</span>Home<span class="tag">&lt;/a&gt;</span> | <span class="tag">&lt;a <span class="attr">href="#about"</span>&gt;</span>About<span class="tag">&lt;/a&gt;</span>
+        <span class="tag">&lt;/nav&gt;</span>
+    <span class="tag">&lt;/header&gt;</span>
+    <span class="tag">&lt;div&gt;</span>
+        <span class="tag">&lt;p&gt;</span>This is a paragraph. <span class="tag">&lt;span <span class="attr">class="highlight"</span>&gt;</span>Highlight this text!<span class="tag">&lt;/span&gt;</span><span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;p&gt;</span>Line one.<span class="tag">&lt;br&gt;</span>Line two after a break.<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;marquee&gt;</span>Scroll this message!<span class="tag">&lt;/marquee&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;footer&gt;</span>
+        <span class="tag">&lt;p&gt;</span>© 2025 My Website. Contact: <span class="tag">&lt;a <span class="attr">href="mailto:info@example.com"</span>&gt;</span>info@example.com<span class="tag">&lt;/a&gt;</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/footer&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span>
+            </div>
+            <p><strong>Preview:</strong> Below is how the above code looks when rendered:</p>
+            <div class="example-preview">
+                <header>
+                    <h1>Welcome to My Site</h1>
+                    <nav>
+                        <a href="#home">Home</a> | <a href="#about">About</a>
+                    </nav>
+                </header>
+                <div>
+                    <p>This is a paragraph. <span class="highlight">Highlight this text!</span></p>
+                    <p>Line one.<br>Line two after a break.</p>
+                    <marquee>Scroll this message!</marquee>
+                </div>
+                <footer>
+                    <p>BuildToCode is an website that teaches you how learn code in an easy way. Contact: <a href="mailto:info@example.com">anything@gmail.com</a></p>
+                </footer>
+            </div>
+            <p><strong>How to Code:</strong> Save this code as <code>example.html</code> and open it in a browser. You'll see a styled header, navigation, paragraph with highlighted text, a line break, a scrolling marquee, and a footer. The <code>&lt;div&gt;</code> groups content, and <code>&lt;span&gt;</code> styles inline text using the BuildToCode theme.</p>
+
+            <h3>Advanced HTML Tips</h3>
+            <ul>
+                <li>Use <code>&lt;div&gt;</code> for layout sections (e.g., containers for sliders or forms).</li>
+                <li>Apply <code>&lt;span&gt;</code> for small styling changes, like highlighting a word.</li>
+                <li>Ensure <code>&lt;a&gt;</code> tags have meaningful <code>href</code> attributes (e.g., URLs or section IDs).</li>
+                <li>Replace <code>&lt;marquee&gt;</code> with CSS animations for modern websites.</li>
+                <li>Use semantic HTML (e.g., <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>) for accessibility and SEO.</li>
+            </ul>
+
+            <h3>Mastering HTML Tables</h3>
+            <p>HTML tables are used to display data in a structured grid of rows and columns, ideal for presenting information like company details, schedules, or financial data. Below, we explore how to create and style tables, with examples featuring Nepali companies.</p>
+
+            <h4>How to Use HTML Tables</h4>
+            <p>Tables are created using the <code>&lt;table&gt;</code> element. Rows are defined with <code>&lt;tr&gt;</code> (table row), and cells use <code>&lt;td&gt;</code> (table data) for content or <code>&lt;th&gt;</code> for headers. Headers are typically bold and centered, used for column or row titles. Additional elements like <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, and <code>&lt;caption&gt;</code> enhance structure and accessibility.</p>
+            
+            <h4>Example: Simple Tables </h4>
+            <p>This table lists Nepali companies, their contacts, and locations:</p>
+            <table>
+                <tr>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Location</th>
+                </tr>
+                <tr>
+                    <td>Nepal Telecom</td>
+                    <td>Sunita Shrestha</td>
+                    <td>Kathmandu</td>
+                </tr>
+                <tr>
+                    <td>Ncell</td>
+                    <td>Rajesh Gurung</td>
+                    <td>Lalitpur</td>
+                </tr>
+                <tr>
+                    <td>Chaudhary Group</td>
+                    <td>Binod Chaudhary</td>
+                    <td>Kathmandu</td>
+                </tr>
+                <tr>
+                    <td>Bhat-Bhateni Supermarket</td>
+                    <td>Min Bahadur Gurung</td>
+                    <td>Pokhara</td>
+                </tr>
+                <tr>
+                    <td>IME Group</td>
+                    <td>Chandra Dhakal</td>
+                    <td>Kathmandu</td>
+                </tr>
+                <tr>
+                    <td>Agni Group</td>
+                    <td>Kabiraj Adhikari</td>
+                    <td>Biratnagar</td>
+                </tr>
+            </table>
+            <div class="code-block">
+<span class="tag">&lt;table <span class="attr">border="1"</span>&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+        <span class="tag">&lt;th&gt;</span>Company<span class="tag">&lt;/th&gt;</span>
+        <span class="tag">&lt;th&gt;</span>Contact<span class="tag">&lt;/th&gt;</span>
+        <span class="tag">&lt;th&gt;</span>Location<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Nepal Telecom<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Sunita Shrestha<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Kathmandu<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Ncell<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Rajesh Gurung<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Lalitpur<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Chaudhary Group<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Binod Chaudhary<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Kathmandu<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Bhat-Bhateni Supermarket<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Min Bahadur Gurung<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Pokhara<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+        <span class="tag">&lt;td&gt;</span>IME Group<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Chandra Dhakal<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Kathmandu<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Agni Group<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Kabiraj Adhikari<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;td&gt;</span>Biratnagar<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span>
+            </div>
+            <p><strong>How to Code:</strong> Save this as <code>nepali_table.html</code> and open it in a browser. The <code>border="1"</code> attribute adds visible borders (CSS above provides better styling). This table lists Nepali companies with their contacts and locations.</p>
+
+            <h4>Example: Advanced Table with Nepali Companies</h4>
+            <p>This table uses advanced features like <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, and <code>rowspan</code> to display company details with a summary:</p>
+            <table>
+                <caption>Nepali Company Directory</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Company</th>
+                        <th scope="col">Service</th>
+                        <th scope="col">Headquarters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2">Nepal Telecom</td>
+                        <td>Telecommunications</td>
+                        <td>Kathmandu</td>
+                    </tr>
+                    <tr>
+                        <td>Internet Services</td>
+                        <td>Kathmandu</td>
+                    </tr>
+                    <tr>
+                        <td>Ncell</td>
+                        <td>Mobile Network</td>
+                        <td>Lalitpur</td>
+                    </tr>
+                    <tr>
+                        <td>Chaudhary Group</td>
+                        <td>Conglomerate</td>
+                        <td>Kathmandu</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Contact us for more details!</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div class="code-block">
+<span class="tag">&lt;table&gt;</span>
+    <span class="tag">&lt;caption&gt;</span>Nepali Company Directory<span class="tag">&lt;/caption&gt;</span>
+    <span class="tag">&lt;thead&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;th <span class="attr">scope="col"</span>&gt;</span>Company<span class="tag">&lt;/th&gt;</span>
+            <span class="tag">&lt;th <span class="attr">scope="col"</span>&gt;</span>Service<span class="tag">&lt;/th&gt;</span>
+            <span class="tag">&lt;th <span class="attr">scope="col"</span>&gt;</span>Headquarters<span class="tag">&lt;/th&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;/thead&gt;</span>
+    <span class="tag">&lt;tbody&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;td <span class="attr">rowspan="2"</span>&gt;</span>Nepal Telecom<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Telecommunications<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Kathmandu<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Internet Services<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Kathmandu<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Ncell<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Mobile Network<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Lalitpur<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Chaudhary Group<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Conglomerate<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>Kathmandu<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;/tbody&gt;</span>
+    <span class="tag">&lt;tfoot&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;td <span class="attr">colspan="3"</span>&gt;</span>Contact us for more details!<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;/tfoot&gt;</span>
+<span class="tag">&lt;/table&gt;</span>
+            </div>
+            <p><strong>How to Code:</strong> Save this as <code>advanced_table.html</code> and open it in a browser. It uses <code>&lt;caption&gt;</code> for a title, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code> for structure, and <code>rowspan</code> and <code>colspan</code> for cell spanning. The <code>scope="col"</code> attribute enhances accessibility for screen readers.</p>
+
+            <h4>Styling Tables with CSS</h4>
+            <p>The CSS above styles tables to match the BuildToCode website, with purple headers, orange footers, and alternating row colors for readability. Key properties include:</p>
+            <ul>
+                <li><code>border-collapse: collapse;</code> to merge cell borders.</li>
+                <li><code>width: 100%;</code> to make tables full-width.</li>
+                <li><code>background</code> and <code>color</code> for consistent theming.</li>
+                <li>Media queries for responsive design on mobile devices.</li>
+            </ul>
+            <p><strong>How to Code:</strong> The CSS is included in the <code>&lt;style&gt;</code> block above. If using a separate file, save it as <code>styles.css</code> and link it with <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>.</p>
+
+            <h4>Advanced Table Tips</h4>
+            <ul>
+                <li>Use <code>border-collapse: collapse;</code> to avoid double borders between cells.</li>
+                <li>Apply <code>scope="col"</code> or <code>scope="row"</code> to <code>&lt;th&gt;</code> for accessibility.</li>
+                <li>Use <code>colspan</code> and <code>rowspan</code> for merged cells, like summaries or multi-level headers.</li>
+                <li>Make tables responsive with <code>overflow-x: auto;</code> for horizontal scrolling on small screens.</li>
+                <li>Use tables for tabular data, not layout; prefer CSS Grid or Flexbox for layouts.</li>
+            </ul>
+            
+            <marquee behavior="scroll" direction="left">Start building tables with us today!</marquee>
+        </section>
+
+        <section id="css" class="section">
+            <h2>Mastering CSS</h2>
+            <p>CSS (Cascading Style Sheets) brings your HTML to life by controlling colors, layouts, fonts, and animations. It can be applied inline, internally, or externally.</p>
+            
+            <h3>Core CSS Concepts</h3>
+            <ul>
+                <li><strong>Selectors:</strong> Target elements (e.g., <code>p</code>, <code>.class</code>, <code>#id</code>).</li>
+                <li><strong>Properties:</strong> Define styles like <code>color</code>, <code>padding</code>, or <code>display</code>.</li>
+                <li><strong>Box Model:</strong> Includes content, padding, borders, and margins for each element.</li>
+                <li><strong>Flexbox/Grid:</strong> Modern layout systems for responsive designs.</li>
+            </ul>
+
+            <h3>Example: Styling HTML Elements</h3>
+            <p>The slider uses a purple and orange theme with flexbox for layout and smooth transitions for slide changes.</p>
+            <div class="code-block">
+                <span class="tag">header</span> {
+                    <span class="attr">background</span>: <span class="str">linear-gradient(to right, #2a0944, #3e1f5b)</span>;
+                    <span class="attr">color</span>: <span class="str">white</span>;
+                    <span class="attr">padding</span>: <span class="str">1.5rem</span>;
+                    <span class="attr">text-align</span>: <span class="str">center</span>;
+                }
+                <span class="tag">p</span> {
+                    <span class="attr">font-size</span>: <span class="str">1.2rem</span>;
+                    <span class="attr">line-height</span>: <span class="str">1.8</span>;
+                    <span class="attr">margin</span>: <span class="str">1rem 0</span>;
+                }
+                <span class="tag">span</span> {
+                    <span class="attr">background</span>: <span class="str">#e67e22</span>;
+                    <span class="attr">padding</span>: <span class="str">2px 6px</span>;
+                    <span class="attr">border-radius</span>: <span class="str">3px</span>;
+                }
+                <span class="tag">a</span> {
+                    <span class="attr">color</span>: <span class="str">#9b59b6</span>;
+                    <span class="attr">text-decoration</span>: <span class="str">none</span>;
+                }
+                <span class="tag">a:hover</span> {
+                    <span class="attr">text-decoration</span>: <span class="str">underline</span>;
+                }
+                <span class="tag">marquee</span> {
+                    <span class="attr">background</span>: <span class="str">#9b59b6</span>;
+                    <span class="attr">color</span>: <span class="str">white</span>;
+                    <span class="attr">padding</span>: <span class="str">0.8rem</span>;
+                }
+                <span class="tag">footer</span> {
+                    <span class="attr">background</span>: <span class="str">#2a0944</span>;
+                    <span class="attr">color</span>: <span class="str">white</span>;
+                    <span class="attr">padding</span>: <span class="str">1.5rem</span>;
+                }
+            </div>
+            <p><strong>How to Code:</strong> Save this as <code>styles.css</code>, link it to your HTML with <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>, and test with the HTML example above. This styles headers, paragraphs, spans, links, marquees, and footers.</p>
+
+            <h3>Styling a Slider with CSS</h3>
+            <p>This styles the slider which has 3 slides.</p>
+            <div class="code-block">
+                <span class="tag">.slider</span> {
+                    <span class="attr">position</span>: <span class="str">relative</span>;
+                    <span class="attr">overflow</span>: <span class="str">hidden</span>;
+                    <span class="attr">border-radius</span>: <span class="str">12px</span>;
+                }
+                <span class="tag">.slides</span> {
+                    <span class="attr">display</span>: <span class="str">flex</span>;
+                    <span class="attr">transition</span>: <span class="str">transform 0.5s ease-in-out</span>;
+                }
+                <span class="tag">.slide</span> {
+                    <span class="attr">min-width</span>: <span class="str">100%</span>;
+                    <span class="attr">height</span>: <span class="str">450px</span>;
+                    <span class="attr">background-size</span>: <span class="str">cover</span>;
+                    <span class="attr">position</span>: <span class="str">relative</span>;
+                }
+                <span class="tag">.slide-caption</span> {
+                    <span class="attr">background</span>: <span class="str">rgba(155, 89, 182, 0.8)</span>;
+                    <span class="attr">color</span>: <span class="str">white</span>;
+                    <span class="attr">padding</span>: <span class="str">1rem</span>;
+                    <span class="attr">text-align</span>: <span class="str">center</span>;
+                }
+                <span class="tag">.slider-btn</span> {
+                    <span class="attr">background</span>: <span class="str">#e67e22</span>;
+                    <span class="attr">color</span>: <span class="str">white</span>;
+                    <span class="attr">border</span>: <span class="str">none</span>;
+                    <span class="attr">padding</span>: <span class="str">1rem</span>;
+                    <span class="attr">border-radius</span>: <span class="str">50%</span>;
+                }
+                <span class="tag">.slider-btn:hover</span> {
+                    <span class="attr">background</span>: <span class="str">#d35400</span>;
+                }
+            </div>
+            <p><strong>How to Code:</strong> This CSS creates a responsive slider with a purple caption background and orange buttons. JavaScript (below) handles slide navigation.</p>
+
+            <h3>Advanced CSS Tips</h3>
+            <ul>
+                <li>Use <code>flex</code> or <code>grid</code> for complex layouts like sliders or navigation bars.</li>
+                <li>Apply <code>transition</code> for smooth animations (e.g., slider movement or hover effects).</li>
+                <li>Use gradients (e.g., <code>linear-gradient</code>) for modern backgrounds.</li>
+                <li>Ensure responsive design with media queries for mobile compatibility.</li>
+            </ul>
+        </section>
+
+        <div class="main-content">
+            <section class="section">
+                <h2>Understanding Border, Margin, and Padding</h2>
+                <p>These properties control an element's appearance and spacing. Below are examples styled with the BuildToCode theme.</p>
+
+                <h3>Simple Box Example</h3>
+                <p>This box uses a solid purple border, margin, and padding:</p>
+                <div class="a1">
+                    This is a simple box with a 2px solid purple border, 20px margin, and 15px padding.
+                </div>
+                <div class="code-block">
+<span class="tag">&lt;div <span class="attr">class="a1"</span>&gt;</span>
+    This is a simple box with a 2px solid purple border, 20px margin, and 15px padding.
+<span class="tag">&lt;/div&gt;</span>
+                </div>
+
+                <h3>Highlighted Box Example</h3>
+                <p>This box uses a dashed orange border, centered with margin, and spacious padding:</p>
+                <div class="a2">
+                    This highlighted box uses a 3px dashed orange border, 30px margin, and 20px padding.
+                </div>
+                <div class="code-block">
+<span class="tag">&lt;div <span class="attr">class="a2"</span>&gt;</span>
+    This highlighted box uses a 3px dashed orange border, 30px margin, and 20px padding.
+<span class="tag">&lt;/div&gt;</span>
+                </div>
+
+                <h3>Nested Boxes Example</h3>
+                <p>This shows how margins and padding interact between nested elements:</p>
+                <div class="a3">
+                    Outer box with a double purple border, 25px margin, and 10px padding.
+                    <div class="a4">
+                        Inner box with a solid dark purple border, 15px margin, and 12px padding.
+                    </div>
+                </div>
+                <div class="code-block">
+<span class="tag">&lt;div <span class="attr">class="a3"</span>&gt;</span>
+    Outer box with a double purple border, 25px margin, and 10px padding.
+    <span class="tag">&lt;div <span class="attr">class="a4"</span>&gt;</span>
+        Inner box with a solid dark purple border, 15px margin, and 12px padding.
+    <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+                </div>
+
+                <h3>How to Code</h3>
+                <p>Add the CSS above to your <code>&lt;style&gt;</code> block or <code>styles.css</code> file. Then, include this HTML section in your page (e.g., after the CSS section). The examples use the BuildToCode color scheme (#2a0944, #9b59b6, #e67e22) for consistency.</p>
+
+                <h3>Tips for Using Border, Margin, and Padding</h3>
+                <ul>
+                    <li>Use <code>border</code> to define element boundaries; combine with <code>border-radius</code> for rounded edges.</li>
+                    <li>Use <code>margin: auto;</code> to center block elements horizontally.</li>
+                    <li>Apply <code>padding</code> to ensure content doesn’t touch borders, improving readability.</li>
+                    <li>Avoid excessive margins/padding to prevent cluttered layouts; test on mobile with media queries.</li>
+                    <li>Use the box model (content + padding + border + margin) to calculate total element size.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section id="about" class="section">
+    <h2>About Me</h2>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="WhatsApp Image 2025-08-22 at 07.13.50_49469467.jpg" alt="My Photo" class="about-img" style="border: 4px solid #9b59b6; box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); transition: transform 0.3s; border-radius: 50%; object-fit: cover; width: 180px; height: 180px; display: inline-block; vertical-align: middle;">
+    </div>
+    <script>
+        const img = document.querySelector('.about-img');
+        img.addEventListener('mouseover', () => img.style.transform = 'scale(1.05)');
+        img.addEventListener('mouseout', () => img.style.transform = 'scale(1)');
+    </script>
+    <p>I am a student working on this solo project to share my knowledge of HTML and CSS. I am a student at Islington College, dedicated to creating beginner-friendly tutorials to help others learn web development.</p>
+    <p>Contact: 9841080560<br>Email: <a href="mailto:aryanshrestha189@gmail.com">aryanshrestha189@gmail.com</a></p>
+    <marquee behavior="alternate" direction="right">Explore my coding knowledge and learn with me!</marquee>
+</section>
+
+        <section id="contact" class="section">
+            <h2>Contact Me</h2>
+            <p>Reach out with questions, feedback for my website.</p>
+            <p>Email: <a href="mailto:[Your Email Address]">aryanshrestha189@gmail.com</a><br>Phone: 9841080560</p>
+            <div class="contact-form">
+                <label for="first-name">First Name:</label>
+                <input type="text" id="first-name" name="first-name" required>
+                
+                <label for="last-name">Last Name:</label>
+                <input type="text" id="last-name" name="last-name" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="7" required></textarea>
+                
+                <button onclick="submitForm()">Send Message</button>
+                <p id="form-message"></p>
+            </div>
+        </section>
+    </div>
+
+    <footer style="background: linear-gradient(to right, #2a0944, #3e1f5b); color: #fff; text-align: center; padding: 20px 0; border-top: 2px solid #9b59b6; font-family: 'Roboto', Arial, sans-serif;">
+    <p>BuildToCode is a beginner-friendly website that teaches you how to code in HTML and CSS.<br>
+    Contact: <a href="tel:9841080560" style="color: #e67e22; text-decoration: none; margin: 0 10px;">9841080560</a>
+    <a href="mailto:aryanshrestha189@gmail.com" style="color: #e67e22; text-decoration: none; margin: 0 10px;">aryanshrestha189@gmail.com</a> |
+    Follow me on <a href="https://www.instagram.com/_aaryan_sht/" style="color: #9b59b6; text-decoration: none;">Instagram</a></p>
+</footer>
+
+    <script>
+        // Slider Functionality
+        let slideIndex = 0;
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        function moveSlide(step) {
+            slideIndex = (slideIndex + step + totalSlides) % totalSlides;
+            slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+
+        // Auto-slide every 4 seconds
+        setInterval(() => moveSlide(1), 4000);
+
+        // Form Submission
+        function submitForm() {
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const formMessage = document.getElementById('form-message');
+
+            if (firstName && lastName && email && message) {
+                formMessage.textContent = `Thank you, ${firstName} ${lastName}! Your message has been sent.`;
+                formMessage.style.color = 'green';
+                document.getElementById('first-name').value = '';
+                document.getElementById('last-name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('message').value = '';
+            } else {
+                formMessage.textContent = 'Please fill out all fields.';
+                formMessage.style.color = 'red';
+            }
+        }
+
+        // Smooth Scrolling and Active Link
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+                
+                document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
